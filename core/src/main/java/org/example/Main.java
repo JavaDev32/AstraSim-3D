@@ -129,8 +129,8 @@ public class Main extends ApplicationAdapter {
 
         Material earthMat;
         if (Gdx.files.internal("earth.jpg").exists()) {
-            earthTex = new Texture(Gdx.files.internal("earth.jpg"));
-            earthTex.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+            earthTex = new Texture(Gdx.files.internal("earth.jpg"), true);
+            earthTex.setFilter(Texture.TextureFilter.MipMapLinearLinear, Texture.TextureFilter.Linear);
             earthMat = new Material(TextureAttribute.createDiffuse(earthTex));
         } else {
             earthMat = new Material(ColorAttribute.createDiffuse(new Color(0.1f, 0.45f, 0.85f, 1f)));
@@ -142,8 +142,8 @@ public class Main extends ApplicationAdapter {
 
         Material moonMat;
         if (Gdx.files.internal("moon.jpg").exists()) {
-            moonTex = new Texture(Gdx.files.internal("moon.jpg"));
-            moonTex.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+            moonTex = new Texture(Gdx.files.internal("moon.jpg"), true);
+            moonTex.setFilter(Texture.TextureFilter.MipMapLinearLinear, Texture.TextureFilter.Linear);
             moonMat = new Material(TextureAttribute.createDiffuse(moonTex));
         } else {
             moonMat = new Material(ColorAttribute.createDiffuse(new Color(0.75f, 0.75f, 0.78f, 1f)));
@@ -154,8 +154,8 @@ public class Main extends ApplicationAdapter {
         moonInstance.transform.setToTranslation(MOON_X, MOON_Y, MOON_Z);
 
         if (Gdx.files.internal("milkyway.jpg").exists()) {
-            skyTex = new Texture(Gdx.files.internal("milkyway.jpg"));
-            skyTex.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+            skyTex = new Texture(Gdx.files.internal("milkyway.jpg"), true);
+            skyTex.setFilter(Texture.TextureFilter.MipMapLinearLinear, Texture.TextureFilter.Linear);
             Material skyMat = new Material(
                 TextureAttribute.createDiffuse(skyTex),
                 IntAttribute.createCullFace(0)
